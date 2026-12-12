@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "969696394110",
+    "project_id": "faunanusa-3007",
+    "storage_bucket": "faunanusa-3007.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969696394110:android:b3784bbd1038a6cb46512f",
+        "android_client_info": {
+          "package_name": "dev.appmob.deril.faunanusa_3007"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIGJXpVab_aVTH0fZAb5Rby-SfWJ2FAGA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

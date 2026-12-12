@@ -1,11 +1,17 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'pages/jelajah_page.dart';
+import 'firebase_options.dart';
+import 'pages/login_page.dart';
 import 'providers/fauna_provider.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
+  // Wajib sebelum memanggil kode native (Firebase) sebelum runApp.
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(
     // Provider dipasang di atas MaterialApp supaya bisa dipakai semua halaman.
     MultiProvider(
@@ -16,7 +22,10 @@ void main() {
 }
 
 class FaunaNusaApp extends StatelessWidget {
-  const FaunaNusaApp({super.key});
+  const FaunaNusaApp({super.key, this.home = const LoginPage()});
+
+  /// Halaman awal; bisa diganti saat testing.
+  final Widget home;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +33,7 @@ class FaunaNusaApp extends StatelessWidget {
       title: 'FaunaNusa 3007',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      home: const JelajahPage(),
+      home: home,
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'package:faunanusa_3007/main.dart';
 import 'package:faunanusa_3007/models/fauna.dart';
+import 'package:faunanusa_3007/pages/jelajah_page.dart';
 import 'package:faunanusa_3007/providers/fauna_provider.dart';
 import 'package:faunanusa_3007/services/fauna_service.dart';
 
@@ -18,7 +19,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => FaunaProvider(service: _KosongService()),
-        child: const FaunaNusaApp(),
+        child: const FaunaNusaApp(home: JelajahPage()),
       ),
     );
     await tester.pumpAndSettle();
