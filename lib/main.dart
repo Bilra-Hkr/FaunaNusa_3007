@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
-import 'pages/login_page.dart';
+import 'pages/auth_gate.dart';
 import 'providers/fauna_provider.dart';
 import 'theme/app_theme.dart';
 
@@ -22,7 +22,7 @@ Future<void> main() async {
 }
 
 class FaunaNusaApp extends StatelessWidget {
-  const FaunaNusaApp({super.key, this.home = const LoginPage()});
+  const FaunaNusaApp({super.key, this.home = const AuthGate()});
 
   /// Halaman awal; bisa diganti saat testing.
   final Widget home;

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
-import 'jelajah_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -34,12 +33,9 @@ class _LoginPageState extends State<LoginPage> {
 
     setState(() => _loading = true);
     try {
+      // Tidak perlu Navigator: AuthGate otomatis pindah ke HomePage
+      // karena authStateChanges memancarkan user yang baru login.
       await _authService.login(_emailController.text, _passwordController.text);
-      if (!mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const JelajahPage()),
-      );
     } on AuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)

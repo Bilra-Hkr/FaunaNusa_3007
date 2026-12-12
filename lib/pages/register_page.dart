@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
-import 'jelajah_page.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -39,11 +38,8 @@ class _RegisterPageState extends State<RegisterPage> {
       );
       if (!mounted) return;
       // Setelah daftar, Firebase langsung menganggap pengguna sudah masuk.
-      Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (_) => const JelajahPage()),
-        (route) => false,
-      );
+      // Tutup halaman Register; AuthGate di bawahnya sudah menampilkan HomePage.
+      Navigator.popUntil(context, (route) => route.isFirst);
     } on AuthException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
