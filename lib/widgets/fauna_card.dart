@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/fauna.dart';
 import '../theme/app_theme.dart';
+import 'status_badge.dart';
 
 /// Kartu satu hewan di grid Jelajah.
 class FaunaCard extends StatelessWidget {
@@ -73,13 +74,23 @@ class FaunaCard extends StatelessWidget {
                       color: AppColors.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    fauna.pulau,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textMuted,
-                    ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      StatusBadge(kode: fauna.statusKonservasi),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          fauna.pulau,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

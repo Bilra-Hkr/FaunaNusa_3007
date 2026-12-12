@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/fauna.dart';
 import '../providers/favorit_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/status_badge.dart';
 
 /// Halaman detail. Objek Fauna diterima lewat constructor dari halaman Jelajah.
 class DetailPage extends StatelessWidget {
@@ -148,10 +149,29 @@ class DetailPage extends StatelessWidget {
                     label: 'Habitat',
                     nilai: fauna.habitat,
                   ),
-                  _InfoBaris(
-                    icon: Icons.shield_outlined,
-                    label: 'Status',
-                    nilai: '${fauna.statusLabel} (${fauna.statusKonservasi})',
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.shield_outlined,
+                          size: 20,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        const SizedBox(
+                          width: 70,
+                          child: Text(
+                            'Status',
+                            style: TextStyle(color: AppColors.textMuted),
+                          ),
+                        ),
+                        StatusBadge(
+                          kode: fauna.statusKonservasi,
+                          label: fauna.statusLabel,
+                        ),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 16),
                   const Text(

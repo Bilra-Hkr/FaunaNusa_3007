@@ -5,6 +5,7 @@ import '../providers/fauna_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/fauna_card.dart';
+import '../widgets/pulau_chip.dart';
 import 'detail_page.dart';
 
 class JelajahPage extends StatefulWidget {
@@ -75,10 +76,29 @@ class _JelajahPageState extends State<JelajahPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Baris chip filter pulau, bisa digeser ke samping.
+            SizedBox(
+              height: 40,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                itemCount: provider.daftarPulau.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final pulau = provider.daftarPulau[index];
+                  return PulauChip(
+                    label: pulau,
+                    terpilih: pulau == provider.pulauTerpilih,
+                    onTap: () =>
+                        context.read<FaunaProvider>().pilihPulau(pulau),
+                  );
+                },
+              ),
+            ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
               child: Text(
-                '${items.length} satwa ditemukan',
+                '${items.length} satwa ditemukan Â· tarik ke bawah untuk muat ulang',
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textMuted,
@@ -86,28 +106,33 @@ class _JelajahPageState extends State<JelajahPage> {
               ),
             ),
             Expanded(
-              child: GridView.builder(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                itemCount: items.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 0.78,
-                ),
-                itemBuilder: (context, index) {
-                  final fauna = items[index];
-                  return FaunaCard(
-                    fauna: fauna,
-                    // Kirim objek fauna ke DetailPage lewat constructor.
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => DetailPage(fauna: fauna),
+              // Gesture tarik ke bawah untuk mengambil ulang data dari API.
+              child: RefreshIndicator(
+                onRefresh: () => context.read<FaunaProvider>().refresh(),
+                child: GridView.builder(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  itemCount: items.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 14,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.78,
+                  ),
+                  itemBuilder: (context, index) {
+                    final fauna = items[index];
+                    return FaunaCard(
+                      fauna: fauna,
+                      // Kirim objek fauna ke DetailPage lewat constructor.
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => DetailPage(fauna: fauna),
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ],
