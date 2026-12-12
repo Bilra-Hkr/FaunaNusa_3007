@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'favorit_page.dart';
 import 'jelajah_page.dart';
 
 /// Halaman utama setelah login, dengan navigasi bawah 3 tab.
@@ -13,10 +14,10 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _index = 0;
 
-  // Favorit dan Profil masih sementara; diisi di commit 10 dan 11.
+  // Profil masih sementara; diisi di commit 11.
   final _pages = const [
     JelajahPage(),
-    _Sementara(judul: 'Favorit'),
+    FavoritPage(),
     _Sementara(judul: 'Profil'),
   ];
 

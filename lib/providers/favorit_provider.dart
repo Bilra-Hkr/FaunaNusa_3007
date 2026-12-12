@@ -26,8 +26,16 @@ class FavoritProvider extends ChangeNotifier {
     await muat();
   }
 
-  Future<void> hapus(int faunaId) async {
-    await _db.hapus(faunaId);
+  /// Mengembalikan favorit yang baru dihapus (tombol Batalkan).
+  Future<void> simpanUlang(Favorit favorit) async {
+    await _db.tambah(favorit);
     await muat();
+  }
+
+  Future<void> hapus(int faunaId) async {
+    // Hapus dari memori dulu supaya Dismissible langsung hilang dari daftar.
+    _items = _items.where((f) => f.faunaId != faunaId).toList();
+    notifyListeners();
+    await _db.hapus(faunaId);
   }
 }
