@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'favorit_page.dart';
 import 'jelajah_page.dart';
+import 'profil_page.dart';
 
 /// Halaman utama setelah login, dengan navigasi bawah 3 tab.
 class HomePage extends StatefulWidget {
@@ -14,12 +15,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _index = 0;
 
-  // Profil masih sementara; diisi di commit 11.
-  final _pages = const [
-    JelajahPage(),
-    FavoritPage(),
-    _Sementara(judul: 'Profil'),
-  ];
+  final _pages = const [JelajahPage(), FavoritPage(), ProfilPage()];
 
   @override
   Widget build(BuildContext context) {
@@ -47,20 +43,6 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Sementara extends StatelessWidget {
-  const _Sementara({required this.judul});
-
-  final String judul;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(judul)),
-      body: const Center(child: Text('Segera hadir')),
     );
   }
 }

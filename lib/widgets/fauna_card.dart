@@ -12,14 +12,9 @@ class FaunaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Warna dan bentuk kartu diambil dari cardTheme (terang/gelap).
     return Card(
-      color: Colors.white,
-      elevation: 0,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFE2DDD2)),
-      ),
       child: InkWell(
         onTap: onTap,
         child: Column(

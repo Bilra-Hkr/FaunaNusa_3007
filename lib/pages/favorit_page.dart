@@ -85,13 +85,7 @@ class FavoritPage extends StatelessWidget {
                     );
                   },
                   child: Card(
-                    color: Colors.white,
-                    elevation: 0,
                     margin: const EdgeInsets.symmetric(vertical: 6),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(color: Color(0xFFE2DDD2)),
-                    ),
                     child: ListTile(
                       contentPadding: const EdgeInsets.all(10),
                       leading: ClipRRect(
