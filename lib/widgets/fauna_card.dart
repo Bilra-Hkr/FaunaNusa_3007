@@ -26,26 +26,32 @@ class FaunaCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Image.network(
-                fauna.gambar,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                // Selama gambar diunduh, tampilkan indikator loading.
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const Center(
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  );
-                },
-                // Kalau gambar gagal dimuat, tampilkan ikon pengganti.
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    color: const Color(0xFFE3EDE5),
-                    alignment: Alignment.center,
-                    child: const Icon(Icons.image_not_supported_outlined,
-                        color: AppColors.primary),
-                  );
-                },
+              // Hero: gambar "terbang" ke halaman detail dengan tag yang sama.
+              child: Hero(
+                tag: 'fauna-${fauna.id}',
+                child: Image.network(
+                  fauna.gambar,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  // Selama gambar diunduh, tampilkan indikator loading.
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    );
+                  },
+                  // Kalau gambar gagal dimuat, tampilkan ikon pengganti.
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: const Color(0xFFE3EDE5),
+                      alignment: Alignment.center,
+                      child: const Icon(
+                        Icons.image_not_supported_outlined,
+                        color: AppColors.primary,
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
             Padding(
@@ -58,7 +64,9 @@ class FaunaCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.w700),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   Text(
                     fauna.namaLatin,
@@ -74,7 +82,9 @@ class FaunaCard extends StatelessWidget {
                   Text(
                     fauna.pulau,
                     style: const TextStyle(
-                        fontSize: 11, color: AppColors.textMuted),
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ],
               ),

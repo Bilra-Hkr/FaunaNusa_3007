@@ -5,6 +5,7 @@ import '../providers/fauna_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/fauna_card.dart';
+import 'detail_page.dart';
 
 class JelajahPage extends StatefulWidget {
   const JelajahPage({super.key});
@@ -79,7 +80,9 @@ class _JelajahPageState extends State<JelajahPage> {
               child: Text(
                 '${items.length} satwa ditemukan',
                 style: const TextStyle(
-                    fontSize: 12, color: AppColors.textMuted),
+                  fontSize: 12,
+                  color: AppColors.textMuted,
+                ),
               ),
             ),
             Expanded(
@@ -93,7 +96,17 @@ class _JelajahPageState extends State<JelajahPage> {
                   childAspectRatio: 0.78,
                 ),
                 itemBuilder: (context, index) {
-                  return FaunaCard(fauna: items[index]);
+                  final fauna = items[index];
+                  return FaunaCard(
+                    fauna: fauna,
+                    // Kirim objek fauna ke DetailPage lewat constructor.
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DetailPage(fauna: fauna),
+                      ),
+                    ),
+                  );
                 },
               ),
             ),
@@ -129,13 +142,16 @@ class _PesanKeadaan extends StatelessWidget {
           children: [
             Icon(icon, size: 72, color: const Color(0xFF8FA898)),
             const SizedBox(height: 12),
-            Text(judul,
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            Text(
+              judul,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
             const SizedBox(height: 6),
-            Text(pesan,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textMuted)),
+            Text(
+              pesan,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColors.textMuted),
+            ),
             const SizedBox(height: 16),
             SizedBox(
               width: 180,

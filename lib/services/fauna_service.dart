@@ -24,7 +24,8 @@ class FaunaService {
 
       if (response.statusCode != 200) {
         throw FaunaException(
-            'Server membalas dengan kode ${response.statusCode}.');
+          'Server membalas dengan kode ${response.statusCode}.',
+        );
       }
 
       final List<dynamic> data = jsonDecode(response.body) as List<dynamic>;

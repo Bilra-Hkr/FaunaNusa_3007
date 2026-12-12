@@ -9,9 +9,7 @@ void main() {
   runApp(
     // Provider dipasang di atas MaterialApp supaya bisa dipakai semua halaman.
     MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => FaunaProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => FaunaProvider())],
       child: const FaunaNusaApp(),
     ),
   );
