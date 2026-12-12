@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/fauna_provider.dart';
+import '../theme/app_theme.dart';
+import '../widgets/app_logo.dart';
+import '../widgets/fauna_card.dart';
+
+class JelajahPage extends StatefulWidget {
+  const JelajahPage({super.key});
+
+  @override
+  State<JelajahPage> createState() => _JelajahPageState();
+}
+
+class _JelajahPageState extends State<JelajahPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Ambil data setelah frame pertama; read() karena ini aksi, bukan tampilan.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<FaunaProvider>().loadFauna();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 20,
+        title: const Row(
+          children: [
+            AppLogo(size: 36),
+            SizedBox(width: 12),
+            Text(
+              'Jelajah satwa',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+      ),
+      body: _buildBody(context),
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    // watch() supaya halaman dibangun ulang setiap provider berubah.
+    final provider = context.watch<FaunaProvider>();
+
+    switch (provider.status) {
+      case FaunaStatus.loading:
+        return const Center(child: CircularProgressIndicator());
+
+      case FaunaStatus.error:
+        return _PesanKeadaan(
+          icon: Icons.wifi_off_rounded,
+          judul: 'Gagal memuat data',
+          pesan: provider.errorMessage,
+          tombol: 'Coba Lagi',
+          onPressed: () => context.read<FaunaProvider>().loadFauna(),
+        );
+
+      case FaunaStatus.empty:
+        return _PesanKeadaan(
+          icon: Icons.search_off_rounded,
+          judul: 'Belum ada satwa',
+          pesan: 'Data fauna masih kosong.',
+          tombol: 'Muat Ulang',
+          onPressed: () => context.read<FaunaProvider>().loadFauna(),
+        );
+
+      case FaunaStatus.loaded:
+        final items = provider.items;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+              child: Text(
+                '${items.length} satwa ditemukan',
+                style: const TextStyle(
+                    fontSize: 12, color: AppColors.textMuted),
+              ),
+            ),
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                itemCount: items.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 14,
+                  childAspectRatio: 0.78,
+                ),
+                itemBuilder: (context, index) {
+                  return FaunaCard(fauna: items[index]);
+                },
+              ),
+            ),
+          ],
+        );
+    }
+  }
+}
+
+/// Tampilan untuk keadaan error dan kosong.
+class _PesanKeadaan extends StatelessWidget {
+  const _PesanKeadaan({
+    required this.icon,
+    required this.judul,
+    required this.pesan,
+    required this.tombol,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String judul;
+  final String pesan;
+  final String tombol;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 72, color: const Color(0xFF8FA898)),
+            const SizedBox(height: 12),
+            Text(judul,
+                style:
+                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Text(pesan,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: AppColors.textMuted)),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: 180,
+              child: FilledButton(onPressed: onPressed, child: Text(tombol)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
