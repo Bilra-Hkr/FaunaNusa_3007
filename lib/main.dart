@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'pages/auth_gate.dart';
 import 'providers/fauna_provider.dart';
+import 'providers/favorit_provider.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -15,7 +16,11 @@ Future<void> main() async {
   runApp(
     // Provider dipasang di atas MaterialApp supaya bisa dipakai semua halaman.
     MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => FaunaProvider())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => FaunaProvider()),
+        // Favorit langsung dimuat dari SQLite saat aplikasi dibuka.
+        ChangeNotifierProvider(create: (_) => FavoritProvider()..muat()),
+      ],
       child: const FaunaNusaApp(),
     ),
   );
