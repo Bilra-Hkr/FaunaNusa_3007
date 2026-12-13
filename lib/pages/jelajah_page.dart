@@ -98,7 +98,7 @@ class _JelajahPageState extends State<JelajahPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
               child: Text(
-                '${items.length} satwa ditemukan Â· tarik ke bawah untuk muat ulang',
+                '${items.length} satwa ditemukan · tarik ke bawah untuk muat ulang',
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textMuted,
