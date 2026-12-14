@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/favorit.dart';
 
-/// Salinan favorit di Cloud Firestore: users/{uid}/favorit/{faunaId}.
+/// BONUS 3 (Firestore): salinan favorit di Cloud Firestore: users/{uid}/favorit/{faunaId}.
 class FirestoreService {
   FirestoreService({FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;

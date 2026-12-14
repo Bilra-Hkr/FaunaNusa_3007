@@ -19,6 +19,7 @@ class JelajahPage extends StatefulWidget {
 
 class _JelajahPageState extends State<JelajahPage> {
   final _cariController = TextEditingController();
+  // BONUS 1 (debounce): timer yang di-reset setiap kali teks berubah.
   Timer? _debounce;
 
   @override
@@ -37,7 +38,7 @@ class _JelajahPageState extends State<JelajahPage> {
     super.dispose();
   }
 
-  // Debounce: filter baru dijalankan 400 ms setelah pengguna berhenti mengetik.
+  // BONUS 1 (debounce): filter baru dijalankan 400 ms setelah pengguna berhenti mengetik.
   void _onCariBerubah(String teks) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 400), () {
@@ -96,11 +97,13 @@ class _JelajahPageState extends State<JelajahPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // BONUS 2 (cache offline): banner saat data berasal dari SQLite.
             if (provider.offline)
               _BannerOffline(
                 pesan: provider.errorMessage,
                 onCobaLagi: () => context.read<FaunaProvider>().loadFauna(),
               ),
+            // BONUS 1 (debounce): kolom pencarian nama satwa.
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: TextField(
@@ -227,7 +230,7 @@ class _PesanKeadaan extends StatelessWidget {
   }
 }
 
-/// Pemberitahuan bahwa data diambil dari cache SQLite karena API gagal.
+/// BONUS 2 (cache offline): pemberitahuan bahwa data diambil dari cache SQLite karena API gagal.
 class _BannerOffline extends StatelessWidget {
   const _BannerOffline({required this.pesan, required this.onCobaLagi});
 

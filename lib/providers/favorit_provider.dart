@@ -8,7 +8,7 @@ import '../services/database_service.dart';
 import '../services/firestore_service.dart';
 
 /// Menyimpan daftar favorit di memori dan menyinkronkannya dengan SQLite.
-/// Jika pengguna login, favorit juga disalin ke Firestore agar sama di perangkat lain.
+/// BONUS 3 (Firestore): jika pengguna login, favorit juga disalin ke Firestore agar sama di perangkat lain.
 class FavoritProvider extends ChangeNotifier {
   FavoritProvider({
     DatabaseService? db,
@@ -65,7 +65,7 @@ class FavoritProvider extends ChangeNotifier {
     }
   }
 
-  /// Gabungkan favorit lokal dan cloud, lalu simpan hasilnya di kedua tempat.
+  /// BONUS 3 (Firestore): gabungkan favorit lokal dan cloud, lalu simpan hasilnya di kedua tempat.
   Future<void> _sinkron(String uid) async {
     final cloud = _cloud;
     if (cloud == null) return muat();
@@ -86,7 +86,7 @@ class FavoritProvider extends ChangeNotifier {
     await muat();
   }
 
-  // Tidak ditunggu: saat offline Firestore mengantre tulisan dan mengirimnya nanti.
+  // BONUS 3 (Firestore): tidak ditunggu; saat offline Firestore mengantre tulisan dan mengirimnya nanti.
   void _kirimKeCloud(Future<void> Function(String uid) aksi) {
     final uid = _uid;
     if (_cloud == null || uid == null) return;

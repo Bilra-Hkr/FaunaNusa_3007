@@ -16,12 +16,14 @@ class FaunaProvider extends ChangeNotifier {
   static const semua = 'Semua';
 
   final FaunaService _service;
+  // BONUS 2 (cache offline): SQLite untuk data API terakhir.
   final FaunaCache? _cache;
 
   FaunaStatus _status = FaunaStatus.loading;
   List<Fauna> _items = [];
   String _errorMessage = '';
   String _pulauTerpilih = semua;
+  // BONUS 1 (debounce): kata kunci dari kolom pencarian.
   String _kataKunci = '';
   bool _offline = false;
 
@@ -57,7 +59,7 @@ class FaunaProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Dipanggil oleh kolom pencarian setelah jeda debounce.
+  /// BONUS 1 (debounce): dipanggil kolom pencarian setelah jeda 400 ms.
   void cari(String kataKunci) {
     _kataKunci = kataKunci.trim();
     notifyListeners();
@@ -81,6 +83,7 @@ class FaunaProvider extends ChangeNotifier {
       _status = _items.isEmpty ? FaunaStatus.empty : FaunaStatus.loaded;
     } catch (e) {
       _errorMessage = e.toString();
+      // BONUS 2 (cache offline): API gagal, tampilkan data terakhir dari SQLite.
       final cache = await _bacaCache();
       if (cache.isNotEmpty) {
         _items = cache;

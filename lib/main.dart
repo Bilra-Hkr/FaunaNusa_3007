@@ -21,11 +21,11 @@ Future<void> main() async {
     // Provider dipasang di atas MaterialApp supaya bisa dipakai semua halaman.
     MultiProvider(
       providers: [
-        // Data API terakhir disimpan ke SQLite untuk dipakai saat offline.
+        // BONUS 2 (cache offline): data API terakhir disimpan ke SQLite untuk dipakai saat offline.
         ChangeNotifierProvider(
           create: (_) => FaunaProvider(cache: DatabaseService()),
         ),
-        // Favorit dimuat dari SQLite, lalu disinkronkan ke Firestore setiap login.
+        // BONUS 3 (Firestore): favorit dimuat dari SQLite, lalu disinkronkan ke Firestore setiap login.
         ChangeNotifierProvider(
           create: (_) => FavoritProvider(
             cloud: FirestoreService(),

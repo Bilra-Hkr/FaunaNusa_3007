@@ -35,7 +35,7 @@ class DatabaseService implements FaunaCache {
         ''');
         await _buatTabelCache(db);
       },
-      // Versi 2 menambah tabel cache tanpa menghapus data favorit yang sudah ada.
+      // BONUS 2 (cache offline): versi 2 menambah tabel cache tanpa menghapus data favorit yang sudah ada.
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) await _buatTabelCache(db);
       },
@@ -72,13 +72,13 @@ class DatabaseService implements FaunaCache {
     await db.delete('favorit', where: 'fauna_id = ?', whereArgs: [faunaId]);
   }
 
-  /// Dipanggil saat logout supaya favorit akun lain tidak tampil.
+  /// BONUS 3 (Firestore): dipanggil saat logout supaya favorit akun lain tidak tampil.
   Future<void> hapusSemua() async {
     final db = await database;
     await db.delete('favorit');
   }
 
-  /// Cache hanya satu baris (id = 1) berisi seluruh respons API terakhir.
+  /// BONUS 2 (cache offline): cache hanya satu baris (id = 1) berisi seluruh respons API terakhir.
   @override
   Future<void> simpanCache(List<Fauna> data) async {
     final db = await database;

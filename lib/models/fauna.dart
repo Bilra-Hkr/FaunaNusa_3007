@@ -40,7 +40,7 @@ class Fauna {
     );
   }
 
-  /// Kebalikan fromJson, dipakai untuk menyimpan cache offline.
+  /// BONUS 2 (cache offline): kebalikan fromJson, dipakai untuk menyimpan cache offline.
   Map<String, dynamic> toJson() => {
     'id': id,
     'slug': slug,
