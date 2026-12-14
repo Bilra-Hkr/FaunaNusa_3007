@@ -96,6 +96,11 @@ class _JelajahPageState extends State<JelajahPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (provider.offline)
+              _BannerOffline(
+                pesan: provider.errorMessage,
+                onCobaLagi: () => context.read<FaunaProvider>().loadFauna(),
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
               child: TextField(
@@ -217,6 +222,39 @@ class _PesanKeadaan extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Pemberitahuan bahwa data diambil dari cache SQLite karena API gagal.
+class _BannerOffline extends StatelessWidget {
+  const _BannerOffline({required this.pesan, required this.onCobaLagi});
+
+  final String pesan;
+  final VoidCallback onCobaLagi;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+      padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
+      decoration: BoxDecoration(
+        color: AppColors.accent.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.cloud_off_rounded, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Mode offline: menampilkan data terakhir. $pesan',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ),
+          TextButton(onPressed: onCobaLagi, child: const Text('Coba Lagi')),
+        ],
       ),
     );
   }

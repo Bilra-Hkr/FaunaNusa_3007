@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/fauna.dart';
+import '../services/fauna_cache.dart';
 import '../services/fauna_service.dart';
 
 /// Empat keadaan halaman Jelajah.
@@ -9,22 +10,28 @@ enum FaunaStatus { loading, error, empty, loaded }
 /// Menyimpan daftar fauna dan keadaannya, lalu memberi tahu
 /// widget yang mendengarkan (notifyListeners) setiap ada perubahan.
 class FaunaProvider extends ChangeNotifier {
-  FaunaProvider({FaunaService? service}) : _service = service ?? FaunaService();
+  FaunaProvider({FaunaService? service, this._cache})
+    : _service = service ?? FaunaService();
 
   static const semua = 'Semua';
 
   final FaunaService _service;
+  final FaunaCache? _cache;
 
   FaunaStatus _status = FaunaStatus.loading;
   List<Fauna> _items = [];
   String _errorMessage = '';
   String _pulauTerpilih = semua;
   String _kataKunci = '';
+  bool _offline = false;
 
   FaunaStatus get status => _status;
   String get errorMessage => _errorMessage;
   String get pulauTerpilih => _pulauTerpilih;
   String get kataKunci => _kataKunci;
+
+  /// true jika data yang tampil berasal dari cache karena API gagal.
+  bool get offline => _offline;
 
   /// Daftar fauna setelah difilter pulau dan kata kunci pencarian.
   List<Fauna> get items {
@@ -70,11 +77,35 @@ class FaunaProvider extends ChangeNotifier {
   Future<void> _ambilData() async {
     try {
       _items = await _service.fetchFauna();
+      _offline = false;
       _status = _items.isEmpty ? FaunaStatus.empty : FaunaStatus.loaded;
     } catch (e) {
       _errorMessage = e.toString();
-      _status = FaunaStatus.error;
+      final cache = await _bacaCache();
+      if (cache.isNotEmpty) {
+        _items = cache;
+        _offline = true;
+        _status = FaunaStatus.loaded;
+      } else {
+        _status = FaunaStatus.error;
+      }
     }
     notifyListeners();
+    if (!_offline && _items.isNotEmpty) await _simpanCache();
+  }
+
+  // Gagal menyimpan cache tidak boleh mengganggu tampilan data.
+  Future<void> _simpanCache() async {
+    try {
+      await _cache?.simpanCache(_items);
+    } catch (_) {}
+  }
+
+  Future<List<Fauna>> _bacaCache() async {
+    try {
+      return await _cache?.ambilCache() ?? [];
+    } catch (_) {
+      return [];
+    }
   }
 }

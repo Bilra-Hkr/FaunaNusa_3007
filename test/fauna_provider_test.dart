@@ -83,5 +83,32 @@ void main() {
       provider.cari('');
       expect(provider.items.map((f) => f.id), [2]);
     });
+
+    test('data berhasil disimpan ke cache', () async {
+      final cache = FakeFaunaCache();
+      final provider = FaunaProvider(
+        service: FakeFaunaService(data: [contohFauna(1), contohFauna(2)]),
+        cache: cache,
+      );
+      await provider.loadFauna();
+
+      expect(cache.tersimpan.length, 2);
+      expect(provider.offline, isFalse);
+    });
+
+    test('API gagal -> tampilkan data cache dalam mode offline', () async {
+      final provider = FaunaProvider(
+        service: FakeFaunaService(
+          error: FaunaException('Tidak ada koneksi internet.'),
+        ),
+        cache: FakeFaunaCache([contohFauna(7)]),
+      );
+      await provider.loadFauna();
+
+      expect(provider.status, FaunaStatus.loaded);
+      expect(provider.offline, isTrue);
+      expect(provider.items.single.id, 7);
+      expect(provider.errorMessage, 'Tidak ada koneksi internet.');
+    });
   });
 }

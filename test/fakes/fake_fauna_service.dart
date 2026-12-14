@@ -1,4 +1,5 @@
 import 'package:faunanusa_3007/models/fauna.dart';
+import 'package:faunanusa_3007/services/fauna_cache.dart';
 import 'package:faunanusa_3007/services/fauna_service.dart';
 
 /// Contoh data untuk test.
@@ -29,4 +30,17 @@ class FakeFaunaService extends FaunaService {
     if (error != null) throw error!;
     return data;
   }
+}
+
+/// Cache palsu di memori sebagai pengganti tabel SQLite.
+class FakeFaunaCache implements FaunaCache {
+  FakeFaunaCache([List<Fauna> awal = const []]) : tersimpan = awal;
+
+  List<Fauna> tersimpan;
+
+  @override
+  Future<void> simpanCache(List<Fauna> data) async => tersimpan = data;
+
+  @override
+  Future<List<Fauna>> ambilCache() async => tersimpan;
 }

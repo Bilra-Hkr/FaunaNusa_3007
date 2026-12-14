@@ -7,7 +7,7 @@ class Fauna {
   final String pulau;
   final String habitat;
   final String statusKonservasi; // kode IUCN
-  final String statusLabel; 
+  final String statusLabel;
   final String deskripsi;
   final String gambar; // URL foto
 
@@ -39,4 +39,18 @@ class Fauna {
       gambar: json['gambar'] as String,
     );
   }
+
+  /// Kebalikan fromJson, dipakai untuk menyimpan cache offline.
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'slug': slug,
+    'nama': nama,
+    'namaLatin': namaLatin,
+    'pulau': pulau,
+    'habitat': habitat,
+    'statusKonservasi': statusKonservasi,
+    'statusLabel': statusLabel,
+    'deskripsi': deskripsi,
+    'gambar': gambar,
+  };
 }
