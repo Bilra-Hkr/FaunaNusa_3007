@@ -7,6 +7,9 @@ import 'pages/auth_gate.dart';
 import 'providers/fauna_provider.dart';
 import 'providers/favorit_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/auth_service.dart';
+import 'services/database_service.dart';
+import 'services/firestore_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -18,9 +21,17 @@ Future<void> main() async {
     // Provider dipasang di atas MaterialApp supaya bisa dipakai semua halaman.
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => FaunaProvider()),
-        // Favorit langsung dimuat dari SQLite saat aplikasi dibuka.
-        ChangeNotifierProvider(create: (_) => FavoritProvider()..muat()),
+        // Data API terakhir disimpan ke SQLite untuk dipakai saat offline.
+        ChangeNotifierProvider(
+          create: (_) => FaunaProvider(cache: DatabaseService()),
+        ),
+        // Favorit dimuat dari SQLite, lalu disinkronkan ke Firestore setiap login.
+        ChangeNotifierProvider(
+          create: (_) => FavoritProvider(
+            cloud: FirestoreService(),
+            uidStream: AuthService().authStateChanges.map((user) => user?.uid),
+          )..muat(),
+        ),
         // Pilihan tema gelap dibaca dari shared_preferences.
         ChangeNotifierProvider(create: (_) => SettingsProvider()..muat()),
       ],
