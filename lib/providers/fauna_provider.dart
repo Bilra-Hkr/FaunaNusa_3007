@@ -19,15 +19,25 @@ class FaunaProvider extends ChangeNotifier {
   List<Fauna> _items = [];
   String _errorMessage = '';
   String _pulauTerpilih = semua;
+  String _kataKunci = '';
 
   FaunaStatus get status => _status;
   String get errorMessage => _errorMessage;
   String get pulauTerpilih => _pulauTerpilih;
+  String get kataKunci => _kataKunci;
 
-  /// Daftar fauna setelah difilter sesuai pulau yang dipilih.
-  List<Fauna> get items => _pulauTerpilih == semua
-      ? _items
-      : _items.where((f) => f.pulau == _pulauTerpilih).toList();
+  /// Daftar fauna setelah difilter pulau dan kata kunci pencarian.
+  List<Fauna> get items {
+    final kunci = _kataKunci.toLowerCase();
+    return _items.where((f) {
+      final cocokPulau = _pulauTerpilih == semua || f.pulau == _pulauTerpilih;
+      final cocokNama =
+          kunci.isEmpty ||
+          f.nama.toLowerCase().contains(kunci) ||
+          f.namaLatin.toLowerCase().contains(kunci);
+      return cocokPulau && cocokNama;
+    }).toList();
+  }
 
   /// Pilihan chip: "Semua" lalu nama pulau unik dari data.
   List<String> get daftarPulau {
@@ -37,6 +47,12 @@ class FaunaProvider extends ChangeNotifier {
 
   void pilihPulau(String pulau) {
     _pulauTerpilih = pulau;
+    notifyListeners();
+  }
+
+  /// Dipanggil oleh kolom pencarian setelah jeda debounce.
+  void cari(String kataKunci) {
+    _kataKunci = kataKunci.trim();
     notifyListeners();
   }
 

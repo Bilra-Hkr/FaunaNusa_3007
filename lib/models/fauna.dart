@@ -6,8 +6,8 @@ class Fauna {
   final String namaLatin;
   final String pulau;
   final String habitat;
-  final String statusKonservasi; // kode IUCN, misal "CR"
-  final String statusLabel; // misal "Kritis"
+  final String statusKonservasi; // kode IUCN
+  final String statusLabel; 
   final String deskripsi;
   final String gambar; // URL foto
 

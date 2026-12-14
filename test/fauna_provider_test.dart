@@ -61,5 +61,27 @@ void main() {
       provider.pilihPulau(FaunaProvider.semua);
       expect(provider.items.length, 3);
     });
+
+    test('pencarian nama digabung dengan filter pulau', () async {
+      final provider = FaunaProvider(
+        service: FakeFaunaService(
+          data: [
+            contohFauna(1, pulau: 'Jawa'),
+            contohFauna(2, pulau: 'Bali'),
+            contohFauna(12, pulau: 'Jawa'),
+          ],
+        ),
+      );
+      await provider.loadFauna();
+
+      provider.cari('fauna 1');
+      expect(provider.items.map((f) => f.id), [1, 12]);
+
+      provider.pilihPulau('Bali');
+      expect(provider.items, isEmpty);
+
+      provider.cari('');
+      expect(provider.items.map((f) => f.id), [2]);
+    });
   });
 }

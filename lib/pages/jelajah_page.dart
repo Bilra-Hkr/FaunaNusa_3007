@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,12 +18,30 @@ class JelajahPage extends StatefulWidget {
 }
 
 class _JelajahPageState extends State<JelajahPage> {
+  final _cariController = TextEditingController();
+  Timer? _debounce;
+
   @override
   void initState() {
     super.initState();
     // Ambil data setelah frame pertama; read() karena ini aksi, bukan tampilan.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<FaunaProvider>().loadFauna();
+    });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _cariController.dispose();
+    super.dispose();
+  }
+
+  // Debounce: filter baru dijalankan 400 ms setelah pengguna berhenti mengetik.
+  void _onCariBerubah(String teks) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 400), () {
+      context.read<FaunaProvider>().cari(teks);
     });
   }
 
@@ -76,6 +96,19 @@ class _JelajahPageState extends State<JelajahPage> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+              child: TextField(
+                controller: _cariController,
+                onChanged: _onCariBerubah,
+                textInputAction: TextInputAction.search,
+                decoration: const InputDecoration(
+                  hintText: 'Cari nama satwa',
+                  prefixIcon: Icon(Icons.search_rounded),
+                  isDense: true,
+                ),
+              ),
+            ),
             // Baris chip filter pulau, bisa digeser ke samping.
             SizedBox(
               height: 40,
